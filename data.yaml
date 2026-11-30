@@ -1,0 +1,16 @@
+names:
+- 1-real
+- 10-cents
+- 25-cents
+- 5-cents
+- 50-cents
+nc: 5
+roboflow:
+  license: CC BY 4.0
+  project: multiple-coin-detector
+  url: https://universe.roboflow.com/venturion/multiple-coin-detector/dataset/1
+  version: 1
+  workspace: venturion
+test: ../test/images
+train: ../train/images
+val: ../valid/images

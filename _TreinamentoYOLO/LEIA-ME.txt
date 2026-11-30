@@ -1,0 +1,35 @@
+LEIA-ME — Etapa 4: Treinamento do Modelo YOLO de Moedas
+=========================================================
+
+ARQUIVO PRINCIPAL: Treino_Moedas_YOLOv8.ipynb (notebook do Google Colab)
+   - Esta na pasta de Downloads do seu navegador (baixe do chat) OU
+   - Copie o .ipynb para esta pasta.
+
+PASSO A PASSO:
+
+1. CONTA ROBOFLOW
+   - Crie conta gratuita em https://roboflow.com
+   - Acesse o dataset: https://universe.roboflow.com/escola/moedas
+   - Download Dataset > formato YOLOv8 > "show download code"
+   - Copie o trecho de codigo (tem sua api_key)
+
+2. GOOGLE COLAB
+   - Acesse https://colab.research.google.com
+   - File > Upload notebook > escolha Treino_Moedas_YOLOv8.ipynb
+   - Menu: Ambiente de execucao > Alterar tipo > T4 GPU
+   - Rode as celulas em ordem (Shift+Enter)
+   - Na Celula 3, cole o codigo do Roboflow
+
+3. RESULTADO
+   - Baixa o arquivo best.onnx (o modelo treinado)
+   - Anota a lista model.names (ordem das classes)
+
+4. PROXIMA ETAPA (5)
+   - Coloca o best.onnx em Resources/Raw do app
+   - O app passa a detectar/contar/somar moedas
+
+DATASET ESCOLHIDO: "Moedas" by escola
+   - 41 imagens, 5 classes
+   - Classes: 1 real, 10 centavos, 25 centavos, 5 centavos, 50 centavos
+   - Pequeno e rapido (validar o fluxo). Depois migramos para o dataset
+     grande (6491 imagens) se precisar de mais precisao.
