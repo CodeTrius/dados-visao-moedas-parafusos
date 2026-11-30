@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MoedaParafusoVision"
+             x:Class="MoedaParafusoVision.MainPage"
+             Title="MoedaParafuso Vision">
+
+    <Grid x:Name="rootGrid"
+          RowDefinitions="*,Auto"
+          ColumnDefinitions="*">
+
+        <!-- Camera ao vivo SEMPRE visivel + overlay transparente com as caixas -->
+        <Grid x:Name="cameraContainer"
+              Grid.Row="0">
+            <local:CameraAnalysisView x:Name="cameraView"
+                                      HorizontalOptions="Fill"
+                                      VerticalOptions="Fill" />
+
+            <!-- Overlay: desenha apenas as caixas/rotulos por cima do video -->
+            <GraphicsView x:Name="overlayView"
+                          InputTransparent="True"
+                          BackgroundColor="Transparent"
+                          HorizontalOptions="Fill"
+                          VerticalOptions="Fill" />
+        </Grid>
+
+        <!-- Painel de resultados -->
+        <Border x:Name="resultPanel"
+                Grid.Row="1"
+                BackgroundColor="#111111"
+                Padding="16">
+            <VerticalStackLayout Spacing="6">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Label Text="Resolução:"
+                           TextColor="White"
+                           VerticalOptions="Center" />
+                    <Picker x:Name="resolutionPicker"
+                            Grid.Column="1"
+                            Title="Selecione a resolução"
+                            TextColor="White"
+                            BackgroundColor="#252525"
+                            SelectedIndexChanged="ResolutionPicker_SelectedIndexChanged" />
+                </Grid>
+
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Label Text="Modelo:"
+                           TextColor="White"
+                           VerticalOptions="Center" />
+                    <Picker x:Name="modelPicker"
+                            Grid.Column="1"
+                            Title="Selecione o modelo"
+                            TextColor="White"
+                            BackgroundColor="#252525"
+                            SelectedIndexChanged="ModelPicker_SelectedIndexChanged" />
+                </Grid>
+
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Label Text="Alta precisão:"
+                           TextColor="White"
+                           VerticalOptions="Center" />
+                    <Switch x:Name="accuracySwitch"
+                            Grid.Column="1"
+                            HorizontalOptions="Start"
+                            Toggled="AccuracySwitch_Toggled" />
+                </Grid>
+
+                <Label x:Name="statusLabel"
+                       Text="Inicializando camera..."
+                       TextColor="White"
+                       FontSize="13" />
+
+                <Label x:Name="countLabel"
+                       Text="Aguardando deteccoes..."
+                       TextColor="GreenYellow"
+                       FontSize="15" />
+
+                <Label x:Name="totalLabel"
+                       Text="Total: R$ 0,00"
+                       TextColor="White"
+                       FontAttributes="Bold"
+                       FontSize="22" />
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+
+</ContentPage>
