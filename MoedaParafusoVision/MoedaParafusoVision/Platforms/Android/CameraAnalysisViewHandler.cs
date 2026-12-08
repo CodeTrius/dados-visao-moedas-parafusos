@@ -26,6 +26,7 @@ public sealed class CameraAnalysisViewHandler
     private FrameAnalyzer? _analyzer;
     private byte[] _frameBuffer = Array.Empty<byte>();
     private bool _starting;
+    private int _generation;
 
     public CameraAnalysisViewHandler() : base(Mapper)
     {
@@ -57,16 +58,17 @@ public sealed class CameraAnalysisViewHandler
         if (_starting || _cameraProvider is not null || PlatformView is null)
             return;
 
-        _starting = true;
+        var generation = ++_generation;
         var future = ProcessCameraProvider.GetInstance(Context)
             ?? throw new InvalidOperationException("CameraX nao disponibilizou o provider.");
         var mainExecutor = ContextCompat.GetMainExecutor(Context)
             ?? throw new InvalidOperationException("Executor principal Android indisponivel.");
+        _starting = true;
         future.AddListener(new Java.Lang.Runnable(() =>
         {
             try
             {
-                if (!VirtualView.IsRunning)
+                if (generation != _generation || VirtualView is null || PlatformView is null || !VirtualView.IsRunning)
                     return;
 
                 var provider = future.Get() as ProcessCameraProvider
@@ -103,9 +105,18 @@ public sealed class CameraAnalysisViewHandler
                     preview,
                     imageAnalysis);
             }
+            catch (Exception ex)
+            {
+                if (generation == _generation)
+                {
+                    StopCamera();
+                    Log.Warn("CameraAnalysis", $"Falha ao iniciar câmera: {ex.GetType().Name}");
+                }
+            }
             finally
             {
-                _starting = false;
+                if (generation == _generation)
+                    _starting = false;
             }
         }), mainExecutor);
     }
@@ -126,6 +137,8 @@ public sealed class CameraAnalysisViewHandler
 
     private void StopCamera()
     {
+        ++_generation;
+        _starting = false;
         _imageAnalysis?.ClearAnalyzer();
         _cameraProvider?.UnbindAll();
         _imageAnalysis = null;
